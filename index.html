@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpidyX — Full Stack Developer Roadmap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --accent: #7c6af7;
+      --accent2: #4ecdc4;
+      --accent3: #f7c948;
+      --text: #e8e8f0;
+      --muted: #8888a8;
+      --border: rgba(255,255,255,0.07);
+      --radius: 12px;
+      --html: #e34c26;
+      --css: #264de4;
+      --js: #f7df1e;
+      --node: #68a063;
+      --react: #61dafb;
+      --db: #336791;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2.5rem;
+      background: rgba(10,10,15,0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo {
+      font-weight: 700; font-size: 1.4rem; letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 40%, rgba(124,106,247,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      display: inline-block; margin-bottom: 1.5rem;
+      padding: 0.3rem 1rem; border-radius: 99px;
+      border: 1px solid rgba(124,106,247,0.4);
+      color: var(--accent); font-size: 0.8rem; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 700; line-height: 1.05; letter-spacing: -2px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 span {
+      
+    }
+    .hero p {
+      max-width: 560px; color: var(--muted); font-size: 1.1rem; margin-bottom: 2.5rem;
+    }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      padding: 0.75rem 2rem; border-radius: 8px;
+      font-family: inherit; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; transition: all 0.2s;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--accent); color: #fff;
+    }
+    .btn-primary:hover { background: #9583fa; transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── STATS BAR ── */
+    .stats {
+      display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap;
+      padding: 2rem; margin-top: 1rem;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--accent); }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+    .section-tag {
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700;
+      letter-spacing: -1px; margin-bottom: 0.75rem;
+    }
+    .section-sub { color: var(--muted); max-width: 500px; margin-bottom: 3rem; }
+
+    /* ── PHASE CARDS ── */
+    .phases { display: flex; flex-direction: column; gap: 2rem; }
+    .phase {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg2); overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .phase:hover { border-color: rgba(124,106,247,0.35); }
+    .phase-header {
+      display: flex; align-items: center; gap: 1.25rem;
+      padding: 1.5rem 2rem; border-bottom: 1px solid var(--border);
+    }
+    .phase-num {
+      width: 44px; height: 44px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .phase-header h3 { font-size: 1.15rem; font-weight: 600; }
+    .phase-header p { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+    .phase-badge {
+      margin-left: auto; padding: 0.3rem 0.85rem; border-radius: 99px;
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .phase-body { padding: 1.5rem 2rem; }
+    .skills-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0.75rem;
+    }
+    .skill-item {
+      display: flex; align-items: center; gap: 0.75rem;
+      padding: 0.65rem 1rem; border-radius: 8px;
+      background: var(--bg3); border: 1px solid var(--border);
+      font-size: 0.875rem;
+    }
+    .skill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Phase colors */
+    .p1 .phase-num { background: rgba(227,76,38,0.15); color: var(--html); }
+    .p2 .phase-num { background: rgba(38,77,228,0.15); color: var(--css); }
+    .p3 .phase-num { background: rgba(247,223,30,0.15); color: var(--js); }
+    .p4 .phase-num { background: rgba(97,218,251,0.15); color: var(--react); }
+    .p5 .phase-num { background: rgba(104,160,99,0.15); color: var(--node); }
+    .p6 .phase-num { background: rgba(51,103,145,0.15); color: var(--db); }
+    .p7 .phase-num { background: rgba(124,106,247,0.15); color: var(--accent); }
+
+    .badge-beginner { background: rgba(78,205,196,0.1); color: var(--accent2); }
+    .badge-intermediate { background: rgba(247,201,72,0.1); color: var(--accent3); }
+    .badge-advanced { background: rgba(124,106,247,0.1); color: var(--accent); }
+
+    /* ── TECH STACK SECTION ── */
+    .tech-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 1rem;
+    }
+    .tech-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg2); padding: 1.5rem 1rem;
+      text-align: center; transition: all 0.2s; cursor: default;
+    }
+    .tech-card:hover { border-color: rgba(124,106,247,0.4); transform: translateY(-3px); }
+    .tech-icon { font-size: 2.2rem; margin-bottom: 0.6rem; display: block; }
+    .tech-name { font-size: 0.85rem; font-weight: 600; }
+    .tech-type { font-size: 0.7rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* ── ROADMAP TIMELINE ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 7px; top: 0; bottom: 0;
+      width: 2px; background: linear-gradient(to bottom, var(--accent), var(--accent2));
+      border-radius: 2px;
+    }
+    .tl-item { position: relative; margin-bottom: 2.5rem; }
+    .tl-dot {
+      position: absolute; left: -1.9rem; top: 4px;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: var(--accent); border: 3px solid var(--bg);
+    }
+    .tl-month { font-size: 0.75rem; color: var(--accent); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .tl-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .tl-desc { color: var(--muted); font-size: 0.9rem; }
+
+    /* ── RESOURCES ── */
+    .resources-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.25rem; }
+    .resource-card {
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: var(--bg2); padding: 1.25rem 1.5rem;
+      transition: border-color 0.2s;
+    }
+    .resource-card:hover { border-color: rgba(124,106,247,0.35); }
+    .resource-icon { font-size: 1.5rem; margin-bottom: 0.75rem; }
+    .resource-card h4 { font-size: 0.95rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .resource-card p { font-size: 0.825rem; color: var(--muted); }
+    .resource-tag {
+      display: inline-block; margin-top: 0.75rem;
+      padding: 0.2rem 0.65rem; border-radius: 99px;
+      font-size: 0.7rem; font-weight: 600;
+      background: rgba(124,106,247,0.12); color: var(--accent);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center; padding: 5rem 2rem;
+      background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    .cta-section h2 { font-size: 2.2rem; font-weight: 700; letter-spacing: -1px; margin-bottom: 1rem; }
+    .cta-section p { color: var(--muted); margin-bottom: 2rem; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2.5rem 1rem;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem;
+    }
+    footer span { color: var(--accent); }
+
+    /* ── SEARCH (hero) ── */
+    .search-wrap {
+      display: flex; align-items: center;
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.6rem 1.25rem; gap: 0.75rem;
+      max-width: 400px; margin: 0 auto 2.5rem;
+    }
+    .search-wrap input {
+      background: none; border: none; outline: none; flex: 1;
+      color: var(--text); font-family: inherit; font-size: 0.95rem;
+    }
+    .search-wrap input::placeholder { color: var(--muted); }
+    .search-wrap svg { color: var(--muted); flex-shrink: 0; }
+
+    @media (max-width: 640px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { gap: 1rem; }
+      .hero h1 { letter-spacing: -1px; }
+      .stats { gap: 1.5rem; }
+      .phase-header { flex-wrap: wrap; }
+      .phase-badge { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">SpidyX</div>
+  <ul class="nav-links">
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#stack">Tech Stack</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#resources">Resources</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">🕸 Full Stack Developer Roadmap 2026</div>
+  <h1>Everything you need<br>to become a <span>Full Stack Dev</span></h1>
+  <p>A structured path from zero to deploying production-ready web apps — frontend, backend, databases & beyond.</p>
+  <div class="search-wrap">
+    <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    <input placeholder="Search a skill, e.g. React, Node, SQL…" />
+  </div>
+  <div class="btn-group">
+    <a class="btn btn-primary" href="#roadmap">Start Learning</a>
+    <a class="btn btn-outline" href="#timeline">View Timeline</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="stat-num">7</div><div class="stat-label">Learning Phases</div></div>
+    <div class="stat"><div class="stat-num">40+</div><div class="stat-label">Skills Covered</div></div>
+    <div class="stat"><div class="stat-num">12mo</div><div class="stat-label">Avg. Completion</div></div>
+  </div>
+</div>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-tag">Phase-by-phase</div>
+  <h2 class="section-title">The Full Stack Roadmap</h2>
+  <p class="section-sub">Follow these phases in order. Each builds on the last. Don't skip ahead — depth beats breadth early on.</p>
+
+  <div class="phases">
+
+    <!-- Phase 1: HTML -->
+    <div class="phase p1">
+      <div class="phase-header">
+        <div class="phase-num">01</div>
+        <div>
+          <h3>HTML — Structure of the Web</h3>
+          <p>The skeleton of every webpage you'll ever build</p>
+        </div>
+        <span class="phase-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--html)"></div>Semantic HTML5 elements</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--html)"></div>Forms & Input validation</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--html)"></div>Accessibility (ARIA, roles)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--html)"></div>Meta tags & SEO basics</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--html)"></div>Tables & Lists</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--html)"></div>Media: img, video, audio</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2: CSS -->
+    <div class="phase p2">
+      <div class="phase-header">
+        <div class="phase-num">02</div>
+        <div>
+          <h3>CSS — Style & Layout</h3>
+          <p>Make your pages look stunning and work on every screen</p>
+        </div>
+        <span class="phase-badge badge-beginner">Beginner</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--css)"></div>Box Model & Selectors</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--css)"></div>Flexbox & Grid Layout</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--css)"></div>Responsive Design & Media Queries</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--css)"></div>Animations & Transitions</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--css)"></div>CSS Variables & Custom Properties</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--css)"></div>Sass / Tailwind CSS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3: JS -->
+    <div class="phase p3">
+      <div class="phase-header">
+        <div class="phase-num">03</div>
+        <div>
+          <h3>JavaScript — Make It Interactive</h3>
+          <p>The programming language of the web — absolutely essential</p>
+        </div>
+        <span class="phase-badge badge-beginner">Beginner → Intermediate</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>Variables, Loops, Functions</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>DOM Manipulation</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>Events & Event Listeners</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>Fetch API & Promises</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>Async / Await</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>ES6+ (Arrow, Destructuring, Modules)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>Local Storage & Cookies</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--js)"></div>Error handling & Debugging</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4: React -->
+    <div class="phase p4">
+      <div class="phase-header">
+        <div class="phase-num">04</div>
+        <div>
+          <h3>React — Frontend Framework</h3>
+          <p>Build fast, modern UIs used by millions of apps worldwide</p>
+        </div>
+        <span class="phase-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>JSX & Components</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>Props & State</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>Hooks (useState, useEffect)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>React Router</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>Context API / Redux</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>API integration</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>Next.js (SSR & SSG)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--react)"></div>TypeScript basics</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5: Node -->
+    <div class="phase p5">
+      <div class="phase-header">
+        <div class="phase-num">05</div>
+        <div>
+          <h3>Node.js & Express — Backend</h3>
+          <p>Build servers, REST APIs and handle business logic</p>
+        </div>
+        <span class="phase-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>Node.js fundamentals</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>Express.js & Middleware</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>REST API design</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>Authentication (JWT, OAuth)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>File uploads & Streams</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>npm & package management</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>Environment Variables</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--node)"></div>Error handling & Logging</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 6: Databases -->
+    <div class="phase p6">
+      <div class="phase-header">
+        <div class="phase-num">06</div>
+        <div>
+          <h3>Databases — Store & Query Data</h3>
+          <p>SQL and NoSQL — know when to use each</p>
+        </div>
+        <span class="phase-badge badge-intermediate">Intermediate</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--db)"></div>SQL fundamentals (PostgreSQL)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--db)"></div>Joins, Indexes & Queries</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--db)"></div>MongoDB (NoSQL)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--db)"></div>ORMs (Prisma / Mongoose)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--db)"></div>Database design & schemas</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--db)"></div>Redis (caching & sessions)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 7: DevOps -->
+    <div class="phase p7">
+      <div class="phase-header">
+        <div class="phase-num">07</div>
+        <div>
+          <h3>DevOps & Deployment — Ship It</h3>
+          <p>Get your apps live and keep them running reliably</p>
+        </div>
+        <span class="phase-badge badge-advanced">Advanced</span>
+      </div>
+      <div class="phase-body">
+        <div class="skills-grid">
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>Git & GitHub (version control)</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>Docker & Containers</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>CI/CD Pipelines</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>Cloud: AWS / GCP / Vercel</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>Linux & Command Line</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>HTTPS, DNS & Nginx</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>Monitoring & Logging</div>
+          <div class="skill-item"><div class="skill-dot" style="background:var(--accent)"></div>Performance optimization</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" style="max-width:1100px; margin:0 auto; padding: 5rem 2rem;">
+  <div class="section-tag">Tools of the trade</div>
+  <h2 class="section-title">Core Tech Stack</h2>
+  <p class="section-sub">The specific technologies most employers look for in a full stack developer in 2026.</p>
+  <div class="tech-grid">
+    <div class="tech-card"><span class="tech-icon">🌐</span><div class="tech-name">HTML5</div><div class="tech-type">Markup</div></div>
+    <div class="tech-card"><span class="tech-icon">🎨</span><div class="tech-name">CSS3</div><div class="tech-type">Styling</div></div>
+    <div class="tech-card"><span class="tech-icon">⚡</span><div class="tech-name">JavaScript</div><div class="tech-type">Language</div></div>
+    <div class="tech-card"><span class="tech-icon">💙</span><div class="tech-name">TypeScript</div><div class="tech-type">Language</div></div>
+    <div class="tech-card"><span class="tech-icon">⚛️</span><div class="tech-name">React</div><div class="tech-type">Frontend</div></div>
+    <div class="tech-card"><span class="tech-icon">▲</span><div class="tech-name">Next.js</div><div class="tech-type">Framework</div></div>
+    <div class="tech-card"><span class="tech-icon">🍃</span><div class="tech-name">Tailwind</div><div class="tech-type">CSS Library</div></div>
+    <div class="tech-card"><span class="tech-icon">🟢</span><div class="tech-name">Node.js</div><div class="tech-type">Backend</div></div>
+    <div class="tech-card"><span class="tech-icon">🚂</span><div class="tech-name">Express</div><div class="tech-type">Backend</div></div>
+    <div class="tech-card"><span class="tech-icon">🐘</span><div class="tech-name">PostgreSQL</div><div class="tech-type">Database</div></div>
+    <div class="tech-card"><span class="tech-icon">🍃</span><div class="tech-name">MongoDB</div><div class="tech-type">Database</div></div>
+    <div class="tech-card"><span class="tech-icon">🐋</span><div class="tech-name">Docker</div><div class="tech-type">DevOps</div></div>
+    <div class="tech-card"><span class="tech-icon">🐙</span><div class="tech-name">Git / GitHub</div><div class="tech-type">Version Control</div></div>
+    <div class="tech-card"><span class="tech-icon">☁️</span><div class="tech-name">AWS / Vercel</div><div class="tech-type">Cloud</div></div>
+    <div class="tech-card"><span class="tech-icon">🔴</span><div class="tech-name">Redis</div><div class="tech-type">Cache</div></div>
+    <div class="tech-card"><span class="tech-icon">🔷</span><div class="tech-name">Prisma</div><div class="tech-type">ORM</div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="max-width:1100px; margin:0 auto; padding: 5rem 2rem;">
+  <div class="section-tag">Your journey</div>
+  <h2 class="section-title">12-Month Learning Timeline</h2>
+  <p class="section-sub">A realistic schedule to go from beginner to job-ready full stack developer.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-month">Month 1–2</div>
+      <div class="tl-title">Web Foundations — HTML & CSS</div>
+      <div class="tl-desc">Build 5+ static websites. Focus on semantic markup, flexbox, grid, and responsive layouts. Clone real websites to practice.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--js)"></div>
+      <div class="tl-month">Month 3–4</div>
+      <div class="tl-title">JavaScript Mastery</div>
+      <div class="tl-desc">Master vanilla JS: DOM, events, APIs, async/await. Build a weather app, a to-do list, and a quiz game from scratch.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--react)"></div>
+      <div class="tl-month">Month 5–6</div>
+      <div class="tl-title">React & Frontend Ecosystem</div>
+      <div class="tl-desc">Learn React hooks, routing, state management. Build a multi-page app that consumes a public API. Explore Next.js.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--node)"></div>
+      <div class="tl-month">Month 7–8</div>
+      <div class="tl-title">Node.js, Express & Databases</div>
+      <div class="tl-desc">Build your first REST API with authentication. Connect to PostgreSQL or MongoDB. Learn data modeling and basic security.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent2)"></div>
+      <div class="tl-month">Month 9–10</div>
+      <div class="tl-title">Full Stack Project</div>
+      <div class="tl-desc">Build a complete full-stack app end-to-end: user auth, CRUD operations, a real database, and a polished frontend. This is your portfolio centerpiece.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--accent)"></div>
+      <div class="tl-month">Month 11–12</div>
+      <div class="tl-title">DevOps, Polish & Job Hunt</div>
+      <div class="tl-desc">Deploy your project to the cloud. Learn Docker basics, Git workflows, and CI/CD. Prepare your portfolio, GitHub profile, and resume.</div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section id="resources" style="max-width:1100px; margin:0 auto; padding: 5rem 2rem;">
+  <div class="section-tag">Where to learn</div>
+  <h2 class="section-title">Best Learning Resources</h2>
+  <p class="section-sub">Handpicked resources — most of them free — to support each phase of your journey.</p>
+  <div class="resources-grid">
+    <div class="resource-card">
+      <div class="resource-icon">📺</div>
+      <h4>freeCodeCamp</h4>
+      <p>Full curriculum from HTML to backend. Entirely free with certifications. Best for structured learners.</p>
+      <span class="resource-tag">Free</span>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">📖</div>
+      <h4>MDN Web Docs</h4>
+      <p>The definitive reference for HTML, CSS, and JavaScript. Bookmark it — you'll visit daily as a developer.</p>
+      <span class="resource-tag">Free</span>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">🎮</div>
+      <h4>The Odin Project</h4>
+      <p>Project-based full stack curriculum. Highly regarded in the developer community. GitHub-focused workflow.</p>
+      <span class="resource-tag">Free</span>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">🎓</div>
+      <h4>CS50 (Harvard)</h4>
+      <p>Best intro to computer science and web development. Covers C, Python, SQL, JavaScript and more.</p>
+      <span class="resource-tag">Free</span>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">⚛️</div>
+      <h4>React Official Docs</h4>
+      <p>The new react.dev documentation is beautifully written with interactive examples. Go here first for React.</p>
+      <span class="resource-tag">Free</span>
+    </div>
+    <div class="resource-card">
+      <div class="resource-icon">🏋️</div>
+      <h4>LeetCode / HackerRank</h4>
+      <p>Practice data structures and algorithms. Essential prep for technical interviews at any company.</p>
+      <span class="resource-tag">Freemium</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to start your journey?</h2>
+  <p>Every expert was once a beginner. Open your code editor and write your first line of HTML today.</p>
+  <div class="btn-group">
+    <a class="btn btn-primary" href="#roadmap">View the Roadmap</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with 💜 by <span>SpidyX</span> &nbsp;·&nbsp; Full Stack Developer Roadmap 2026</p>
+</footer>
+
+</body>
+</html>
